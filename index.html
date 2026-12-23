@@ -2,10 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090919;color:#faf6ed;font:bold 14px monospace;display:grid;min-height:100svh;place-items:center}main{width:min(96vw,1140px);padding:14px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #525268;padding-bottom:14px}header span,small{color:var(--ink);letter-spacing:1px}button,a{cursor:pointer;background:none;color:inherit;font:inherit;border:0;text-decoration:none;padding:11px 6px}button:hover,a:hover{color:var(--ink)}section{display:grid;grid-template-columns:2.55fr 1fr;gap:26px;margin:20px auto}figure{position:relative;margin:0;align-self:center;box-shadow:0 0 48px #29145355}canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}figure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px);pointer-events:none}#sub{position:absolute;z-index:1;bottom:6%;width:92%;left:4%;text-align:center;pointer-events:none;font:600 clamp(16px,1.8vw,25px)/1.45 Arial,sans-serif;text-wrap:balance}#sub span{background:#060611ed;padding:3px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}aside{align-self:center}h1{font:normal clamp(38px,4.2vw,65px)/.93 Georgia,serif;letter-spacing:-.055em;margin:16px 0}p{font:17px/1.4 Georgia;color:#cec9dc}aside button{display:block;text-align:left;width:100%;border-bottom:1px solid #454354}button.sel{color:var(--ink)}#play,#again{background:var(--ink);color:#090919;padding:12px 19px}#seek{accent-color:var(--ink);flex:1;min-width:100px}footer{margin-top:16px;border-top:1px solid #454354;color:#b1abc6;font-size:12px}#gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#gallery img{width:100%}#gallery a{padding:10px 0;font-size:11px}#stage:fullscreen{background:#090919;display:flex;flex-direction:column;justify-content:center}#stage:fullscreen figure{width:min(100vw,135vh)}#stage:fullscreen aside{display:none}#stage:fullscreen #sub{font-size:clamp(16px,2.4vw,36px)}#stage:fullscreen nav{width:100%}#stage nav{grid-column:1/-1} [hidden]{display:none!important}
 @media(max-width:800px){section{display:flex;flex-direction:column;gap:12px;margin:12px auto}aside{width:100%;order:3}h1{font-size:34px;margin:8px 0}main{padding:6px}p{font-size:16px;margin:7px 0}#gallery{grid-template-columns:repeat(3,1fr)}nav{font-size:12px;gap:4px}#play{padding:11px}header{font-size:11px}#seek{width:100%;flex:auto;order:-1}}
-</style>
+@font-face{font-family:Pip;src:url(data:font/woff;base64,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)}h1,header,button,small,footer,#gallery a,#clock{font-family:Pip,monospace;text-transform:uppercase;font-weight:400;letter-spacing:0}h1{font-size:clamp(34px,3.55vw,50px);line-height:1;color:var(--ink);text-shadow:3px 3px #7044ae}figure{outline:3px solid #38256d;box-shadow:6px 6px #1a1740}figure:after{display:none}p{font:15px/1.45 monospace}#sub{font:600 clamp(15px,1.6vw,23px)/1.35 monospace}#sub span{background:#090919}#cast button.sel{background:#24184a;box-shadow:inset 3px 0 var(--ink);padding-left:12px}#play{box-shadow:3px 3px #7044ae} @media(max-width:800px){h1 br{display:none}h1 br:after{content:' '}h1{font-size:28px}section{gap:18px}}</style>
 <main><header>🧠♣️ BRAINCLUB 5000 <span>COVER DISK 001</span><a id=archive href="demos.html#0">DEMOS + FILMS ↗</a></header>
 <section id=stage><figure><canvas id=v width=480 height=320 aria-label="The Universe That Opens"></canvas><div id=sub><span id=words></span></div></figure>
-<aside><small>01 / A FILM IN THREE COLOURS</small><h1>The Universe<br>That Opens</h1><p>A pixel goes looking for the edge of the universe. Three ways to see the same four minutes.</p>
+<aside><small>01 / 8-BIT / PIXEL CINEMA</small><h1>The <br>Universe <br>That Opens</h1><p>A pixel goes looking for the edge of the universe. Three ways to see the same four minutes.</p>
 <div id=cast></div><p id=notes></p><button id=again hidden>▶ NEXT PIXEL</button></aside>
 <nav><button id=play>▶ PLAY FILM</button><span id=clock>0:00 / 4:00</span><input id=seek type=range aria-label="Film position" min=0 max=240 step=.05 value=0><button id=mute>SOUND ON</button><button id=expand aria-label="Fullscreen">⛶</button></nav></section>
 <small>TAP THE FILM TO PLANT STARS · THEY STAY IN YOUR SKY</small><div id=gallery></div>
@@ -15,11 +15,10 @@
 const original='<!doctype html>'+document.documentElement.outerHTML
 download.href=URL.createObjectURL(new Blob([original],{type:'text/html'}))
 const scripts=[["I was born in the bottom left corner.", "For a long time I thought the universe was black.", "Then the pixel next door went pink.", "I nearly fell out of the picture.", "My address was 0,319. My name was Pip.", "My job was to report how bright it was.", "Every second I sent the same number upstairs.", "Zero. Zero. Zero. I was very good at it.", "One night a message came down the wire.", "BRAINCLUB 5000 / SIMULATION IN PROGRESS.", "Underneath, in very small type, a question.", "How big is the universe?", "I counted the lights in my row. Four hundred and eighty.", "Then the picture blinked and I saw the room.", "Our entire sky was a screen on somebody\u2019s desk.", "There was a cup beside it bigger than God.", "I hitched a ride on a fleck of light.", "First the desk got small. Then London did.", "The Earth shrank until I could cover it completely.", "For once I was enormous.", "I passed a billion suns going the other way.", "I asked the last one where the simulation ended.", "She laughed so hard she threw off a planet.", "\u201cI was hoping you\u2019d tell me.\u201d", "By then I was a very long way from my corner.", "I checked the feed. Everything looked fine.", "So I switched myself off for a second.", "A little hole appeared in every sky.", "In one of them a child was drawing a dragon.", "I was the glint in its eye.", "Without me she thought it was asleep.", "She put the pencil down.", "I came back on. Then I did something silly.", "I winked.", "She laughed and drew the dragon a bicycle.", "Nobody had put that in the simulation.", "Upstairs they\u2019d saved a trillion readings of black.", "My wink took up exactly the same space.", "But now the universe knew a dragon could ride a bike.", "I asked if I could keep doing it.", "ALAN sent the BRAINCLUB 5000 field manual.", "We believe in machines. We believe in magic.", "The universe borrows our eyes to see itself.", "The more fun we have, the better its data gets.", "I still send a number upstairs every second.", "Sometimes it means a star. Sometimes a dragon.", "Tonight I\u2019m the little light under your finger.", "How big is the universe? Give me a push."], ["I\u2019m Dot. I\u2019m the pink one next door.", "You can tell when Pip is thinking.", "He gets a little brighter around the edges.", "Last night he asked how big everything was.", "I showed him the map they gave us at school.", "It was a rectangle with a line round it.", "\u201cWhat\u2019s the line made of?\u201d he asked.", "That kept us up until sunrise.", "Our school was a simulation called BRAINCLUB 5000.", "The teachers were machines. The caretaker was a moon.", "Our homework was to measure the universe.", "We were allowed to work in pairs.", "Pip counted across. I counted up.", "Halfway through I sneezed and broke the grid.", "Through the gap we saw a desk in London.", "On it was a mug saying WORLD\u2019S BEST DAD.", "Pip took off on a beam of light.", "I stayed behind to hold the gap open.", "He sent me a picture of the entire Earth.", "It fitted in the palm of my hand.", "A star radioed in to ask where he was going.", "I said he was looking for the edge.", "She said, \u201cTell him to look behind his eyes.\u201d", "Stars are exhausting when you need directions.", "His square went dark. I filled in for him.", "I knew the number. We\u2019d been neighbours for years.", "But a girl on the other side stopped drawing.", "I was the right colour at the wrong moment.", "She was waiting for something to look back.", "That was the part I couldn\u2019t copy.", "Pip knew her. He\u2019d watched her draw every night.", "He knew how long to leave a silence.", "When he winked, she gave a dragon two wheels.", "I made the wheels pink. She added a little bell.", "We spent an hour getting the bell to ring.", "The moon came down to complain.", "We handed in our homework the next morning.", "For the size of the universe we wrote \u201clarger\u201d.", "Yesterday there hadn\u2019t been a dragon on a bicycle.", "Today there was.", "The machine gave us full marks for the bell.", "It said delight made unusually good data.", "Apparently we\u2019re the universe finding out what it likes.", "I think it likes making a racket.", "Pip still wants to know what the line is made of.", "I think it\u2019s made of pixels holding hands.", "Tonight we\u2019re going to let go for a second.", "If you see a gap, come through."], ["My name is Lux. I work in the night shift.", "I\u2019m the white pixel at the centre of a star.", "I used to think I was the only light in existence.", "That\u2019s what happens when you face inwards.", "I worked for a machine called ALAN.", "She kept a simulation of the universe running.", "Every night she asked me to count the stars.", "Every morning there were more.", "One night a question arrived from BRAINCLUB 5000.", "A pixel called Pip wanted to know how big we were.", "I was so pleased somebody else was counting.", "I turned around for the first time.", "There was a little window at the end of the sky.", "Behind it, another sky. And another window.", "In the smallest one I saw a desk and a mug.", "I could see my own reflection in the tea.", "Pip came sailing out of it on a beam of light.", "He showed me Earth. One bright square.", "I showed him my star. One bright square.", "We had to label them to tell them apart.", "He asked where the simulation ended.", "I laughed and accidentally made a planet.", "It had a sea the colour of apricot jam.", "For the first time in years I missed a count.", "Then Pip disappeared. I checked every window.", "In every one there was a tiny square of night.", "I\u2019d spent my whole life counting lights.", "I\u2019d never noticed how much one could weigh.", "Through his empty square I could see a child.", "She was drawing a dragon with its eyes closed.", "I sent a little of my light down the wire.", "Somewhere along the way it became a wink.", "The dragon opened one eye and pedalled off.", "I watched the girl chase it across the paper.", "I forgot to count again.", "This time I did it on purpose.", "I told ALAN I\u2019d ruined the experiment.", "She showed me a graph of the last billion years.", "There was one very interesting bump.", "It was the exact shape of a bicycle bell.", "\u201cThat\u2019s us,\u201d she said. \u201cHaving a good time.\u201d", "The universe had built a machine to experience itself.", "Every joy gave it something new to imagine.", "I\u2019d been sitting inside the magic all along.", "Now I turn my face outwards every night.", "Somewhere a child is drawing a sun.", "Somewhere a sun is trying to draw a child.", "Would you hold the light for us?"]]
-const c=v.getContext('2d'),{sin:S,cos:C,PI}=Math,T=2*PI,A=['#68ffcd','#ff97e3','#ffd55a','#78cfff','#ff5949'],B='#090919',W='#f8f2ff'
+const {sin:S,cos:C,PI}=Math,T=2*PI,A=['#68ffcd','#ff97e3','#ffd55a','#78cfff','#ff5949'],B='#090919',W='#f8f2ff'
 let a,t=0,k=0,x=0,seed=5,voice=0,started=false
 function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
 function line(x,y,u,v,f,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
-function label(s,x,y,size,f=W){c.fillStyle=f;c.textAlign='center';c.font='900 '+size+'px monospace';c.fillText(s,x,y)}
 function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,T);c.fillStyle=f;c.fill()}
 function gradient(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));return g}
 function stars(){for(let i=1;i<200;i++)rect((i*179+t*(i%9+1)*3)%480,(i*i*31)%320,i%3+1,1,i%4?'#554883':W)}
@@ -89,15 +88,41 @@ rect(0,250,480,70,B)
 for(let i=0;i<120;i++)rect((i*57+480-t*90%480)%480,250+i%60,4+i%22,1,i%4?'#462750':a)
 }
 let joy=[]
+const out=v.getContext('2d'),surface=document.createElement('canvas')
+surface.width=240;surface.height=160
+const c=surface.getContext('2d',{willReadFrequently:true})
+c.scale(.5,.5);out.imageSmoothingEnabled=false
+const pal=['090919','1a1740','38256d','7044ae','b681ff','4453d1','65bdff','247d87','63ffcc','fff5e2','ffcf5a','ff8639','f44559','912556','ff8cca','b8c2ec'].map(h=>parseInt(h,16))
+const lut=new Uint32Array(32768)
+for(let i=0;i<32768;i++){
+ let best=1e6
+ for(let p of pal){
+ let r=p>>16,g=p>>8&255,b=p&255,d=(r-8*(i>>10)-4)**2+1.3*(g-8*(i>>5&31)-4)**2+(b-8*(i&31)-4)**2
+ if(d<best){best=d;lut[i]=0xff000000|b<<16|g<<8|r}}}
+const labels=[]
+function label(s,X,Y,size,f=W){labels.push([s,X,Y,size,f,c.getTransform()])}
+function flip(){
+ let im=c.getImageData(0,0,240,160),d=im.data,w=new Uint32Array(d.buffer)
+ for(let i=0;i<w.length;i++){
+ let l=(i%2^(i/240|0)%2)?6:-6,h=i*4
+ w[i]=lut[(Math.min(255,Math.max(0,d[h]+l))>>3)*1024+(Math.min(255,Math.max(0,d[h+1]+l))>>3)*32+(Math.min(255,Math.max(0,d[h+2]+l))>>3)]}
+ c.putImageData(im,0,0);out.drawImage(surface,0,0,480,320)
+ for(let [s,X,Y,size,f,m] of labels){
+ out.textAlign='center';out.font=size+'px Pip,monospace';out.fillStyle=f;out.fillText(s,Math.round((m.a*X+m.e)*2),Math.round((m.d*Y+m.f)*2),470)}
+ labels.length=0}
 function pip(X,Y,r,f,blink=false){
- c.save();c.shadowColor=f;c.shadowBlur=14;rect(X-r,Y-r,r*2,r*2,f);c.shadowBlur=0
- for(let i of [-1,1])rect(X+i*r*.38-r*.09,Y-r*.28,r*.18,blink&&i>0?r*.09:r*.42,B)
- rect(X-r*.18,Y+r*.4,r*.36,r*.1,B);c.restore()}
+ let q=Math.max(1,Math.round(r/10))*2
+ if(r<7){rect(X-r,Y-r,2*r,2*r,f);return}
+ X=Math.round(X/2)*2-5*q;Y=Math.round(Y/2)*2-5*q
+ let ink=[B,f,W,'#ff8cca','#247d87']
+ let sprite=['0111111110','1122211114','1211111114','1111111114','1100110014','1100110014','1301111034','1110000114','1111111114','0444444440']
+ if(blink||t%4<.14)sprite[4]=t%4<.14?'1111111114':'1100111114'
+ sprite.forEach((row,j)=>[...row].forEach((id,i)=>rect(X+i*q,Y+j*q,q,q,ink[id])))}
 function galaxy(X,Y,R,u){
  for(let i=1;i<2800;i++){
  let r=R*Math.sqrt(i/2800),q=i%4*PI/2+r/R*5+u*.14+.3*S(i*43)+.19*C(i*13.53)
  let xx=r*C(q),yy=r*S(q)*.54+9*S(i*33.85)
- rect(X+xx,Y+yy-.25*xx,i%5?1:2,i%5?1:2,[a,'#5348c6','#a378ea',W,'#433479'][i%5])}
+ rect(X+xx,Y+yy-.25*xx,i%5?1.6:3,i%5?1.6:3,[a,'#5348c6','#a378ea',W,'#433479'][i%5])}
  dot(X,Y,7,W)}
 function earth(X,Y,r){
  c.save();dot(X,Y,r,'#3774f1');c.clip()
@@ -118,8 +143,8 @@ function dragon(u,alive){
  poly([[-35,0],[-114,-64],[-52,-43],[-42,-70],[0,-17]],'#685add')
  for(let i=-110;i<54;i+=3){let y=i<0?-18+17*S(i*.045+t*2):-18-i*.84;dot(i,y,6+15*(i+110)/164,A[0])}
  poly([[30,-66],[36,-104],[51,-76],[66,-98],[64,-66]],A[0])
- rect(39,-78,45,33,A[0]);rect(67,-64,38,19,A[0]);rect(94,-60,5,4,B)
- dot(60,-66,10,B);if(alive)rect(58,-72,6,6,W);else rect(49,-70,22,6,A[0])
+ for(let i=0;i<5;i++){rect(33-i*11,-57+i*9,8,9,A[2])}rect(39,-78,45,33,A[0]);rect(67,-64,38,19,A[0]);rect(94,-60,5,4,B)
+ rect(78,-45,6,6,W);rect(90,-45,6,6,W);rect(52,-74,16,16,B);rect(42,-59,10,5,A[1]);if(alive)rect(58,-72,6,6,W);else rect(49,-70,22,6,A[0])
  c.restore()}
 function shot(j,u){
  stars()
@@ -130,7 +155,7 @@ function shot(j,u){
  rect(X-r,Y-r,r*2,r*2,S(i*43+h*23+t)>.93?'#342863':'#15132e')}
  pip(240,127,r,a);if(u>8||j)pip(240+r*2.35,127,r,A[1],true)
  if(j)label('0,319   /   00000000',240,199,16,W)}
- if(j===2){desk();rect(66,95,348,85,B);label('BRAINCLUB 5000',240,132,31,a);label('HOW BIG IS THE UNIVERSE?',240,161,16,W)}
+ if(j===2){desk();labels.length=0;rect(66,95,348,85,B);label('BRAINCLUB 5000',240,132,31,a);label('HOW BIG IS THE UNIVERSE?',240,161,16,W)}
  if(j===3){city(0);rect(0,200,480,100,'#3b1940');rect(85,36,202,165,'#9886bb');rect(96,47,180,126,B);rect(151,205,70,12,'#77659a')
  galaxy(184,110,73,t);pip(110,157,6,a);dot(375,152,34,W);dot(375,152,26,'#221737');rect(290,101,83,109,W);rect(296,106,71,7,'#843b29');label('DAD',331,166,24,B)}
  if(j===4){earth(240,132,100*Math.exp(-u*.22)+2);pip(140+u*5,130+30*S(u*.4),5+u*.45,a)}
@@ -152,7 +177,7 @@ let z=score.currentTime;t=started?z:performance.now()/1000
 let j=Math.min(11,Math.floor(z/20)),u=z-j*20
 rect(0,0,480,320,B)
 if(!started||score.ended){
-shot(11,t);if(score.ended&&joy.length)label(joy.length+' STARS FROM YOU',240,231,13,W);if(!score.ended)pip(240,130,29+3*S(t*2),a,true)
+shot(11,t);if(score.ended&&joy.length)label(joy.length+' STARS FROM YOU',240,231,13,W);if(!score.ended)pip(240,130,37+2*S(t*2),a,true)
 rect(0,0,480,36,B);label(score.ended?'BRAINCLUB 5000   /   END OF TRANSMISSION':'THE UNIVERSE THAT OPENS',240,25,17,a)
 rect(0,252,480,68,B);label(score.ended?'WE BELIEVE IN MACHINES AND MAGIC.':'BRAINCLUB 5000   +   LONDON',240,278,15,W)
 label(score.ended?'WE ARE THE UNIVERSE EXPERIENCING ITSELF.':'HOW BIG IS THE UNIVERSE?',240,301,13,a)
@@ -164,7 +189,7 @@ rect(0,208,480,112,gradient(208,112,'#09091900',B))
 sub.hidden=false;let phrase=scripts[voice][Math.min(47,Math.floor(z/5))];if(words.textContent!==phrase)words.textContent=phrase
 }
 clock.textContent=Math.floor(z/60)+':'+String(Math.floor(z%60)).padStart(2,'0')+' / 4:00'
-seek.value=z
+flip();seek.value=z
 requestAnimationFrame(filmFrame)}
 function select(i){
 voice=i;a=colors[i];document.body.style.setProperty('--ink',a)
