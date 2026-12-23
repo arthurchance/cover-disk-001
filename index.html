@@ -128,4 +128,16 @@ v.onpointermove=e=>x=e.offsetX/v.clientWidth*2-1
 onkeydown=e=>{if(/^[1-5]$/.test(e.key))choose(+e.key-1);if(e.code=='Space'){e.preventDefault();play()}}
 const id=Number(location.hash.slice(1));choose([1,2,3,4,5].includes(id)?id-1:0,false);opening=!id
 function frame(now){if(run){t+=Math.min(.1,(now-last)/1000);if(reel&&t>=30){choose(0,false);play()}else if(!reel&&opening&&t>=6){opening=false;t=0}}last=now;if(reel)scene(t);else draw();requestAnimationFrame(frame)}frame(0)
+if(location.protocol.startsWith('http')){
+const gallery=document.createElement('div')
+gallery.id='gallery'
+gallery.innerHTML='<style>#gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}#gallery button{padding:0;font-size:11px}#gallery img{width:100%;display:block;margin-bottom:4px}#clips{display:flex;justify-content:center;flex-wrap:wrap;font-size:12px;color:#68ffcd}@media(max-width:750px){#gallery{grid-template-columns:repeat(3,1fr)}} </style>'
+document.querySelector('header').after(gallery)
+;['Cracktro',...names].forEach((name,i)=>{
+let b=document.createElement('button')
+b.innerHTML='<img alt="'+name+'" src="'+i+'.gif">0'+i+' / '+['INTRO','ORBIT','DESKTOP','WORLD','TV','FASHION'][i]
+b.onclick=()=>{if(i)choose(i-1);else{intro.click();location.hash='0'}v.scrollIntoView({block:'center'})}
+gallery.append(b)})
+gallery.insertAdjacentHTML('afterend','<div id="clips"><a href="COVER-DISK-001.mp4">▶ TRAILER / 30s</a><a href="DEMO.mp4">▶ DEMO / 20s</a><a href="COMING-SOON.mp4">▶ COMING SOON / 10s</a></div>')
+}
 </script></html>
